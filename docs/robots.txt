@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://aiskills-dev.github.io/skillcraft/sitemap.xml
+
+Sitemap: https://craftlab-ai.github.io/skillcraft/sitemap.xml

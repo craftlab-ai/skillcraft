@@ -13,7 +13,7 @@ Open source tool and agent Skill that turns a script and a few scene blocks into
 | [open source store](docs/videos/opensourcestore.mp4) | 45 s | 11 | 204 open source apps from GitHub Releases |
 | [receita](docs/videos/receita.mp4) | 49 s | 11 | Four repos around the Brazilian tax reform calculators |
 
-Landing page: https://aiskills-dev.github.io/skillcraft/ (source in [docs/index.html](docs/index.html)).
+Landing page: https://craftlab-ai.github.io/skillcraft/ (source in [docs/index.html](docs/index.html)) · Part of [CraftLab AI](https://github.com/craftlab-ai).
 
 ## Native modes, one video each
 
