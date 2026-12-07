@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """skillcraft: script + scenes -> vertical 9:16 MP4 with narration, word-by-word captions and short sound effects (no music).
 
-Usage: python3 make.py examples/rewindcraft [--theme lime|neon] [--out out]
+Usage: python3 make.py examples/rewindcraft [--theme lime|neon] [--mascot] [--out out]
 """
 import argparse, json, shutil, subprocess, sys
 from pathlib import Path
@@ -13,6 +13,7 @@ def main():
     ap.add_argument("project"); ap.add_argument("--theme", default="lime"); ap.add_argument("--out", default="out")
     ap.add_argument("--workers", type=int, default=4); ap.add_argument("--fps", type=int, default=30)
     ap.add_argument("--audio-dir", default=None, help="folder with ready-made voice files, one per sentence (01, 02, ...)")
+    ap.add_argument("--mascot", action="store_true", help="show the mascot (off by default)")
     ap.add_argument("--chrome", default="-", help="path to Chrome/Chromium (optional)")
     a = ap.parse_args()
     proj = Path(a.project).resolve(); out = (Path(a.out) / proj.name).resolve(); out.mkdir(parents=True, exist_ok=True)
@@ -27,6 +28,7 @@ def main():
     page = page.replace("__DUVIDA__", (ROOT / "skillcraft/duvida.js").as_uri())
     page = page.replace("__SCENES__", (proj / "scenes.js").as_uri())
     page = page.replace('get("theme")||"lime"', f'get("theme")||"{a.theme}"')
+    if a.mascot: page = page.replace('document.body.className=window.THEME;', 'document.body.className=window.THEME+" mascot";')
     for f in proj.iterdir():
         if f.suffix in (".png", ".jpg", ".svg"): shutil.copy(f, out / f.name)
     (out / "page_run.html").write_text(page)
