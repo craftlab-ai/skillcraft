@@ -20,7 +20,7 @@ Turns a technical topic into a short 9:16 MP4 with narration, word-by-word capti
 1. Collect the facts at the source. Note where each number, command and name came from.
 2. Write the script: one step per scene, short sentences (up to 15 words), a hook in the first one. See `docs/techniques.md`.
 3. Create `examples/<project>/script.json` (sentences + scene) and `scenes.js` (scenes with `scene()`, `beat()`, `card()`, `an()`, `TICKS`, `WT()`). Use `examples/rewindcraft` as a model.
-4. Run `python3 make.py examples/<project> --theme lime`.
+4. Run `python3 make.py examples/<project> --theme lime`. The mascot is off by default; add `--mascot` to show it.
 5. Run the checks below. Fix and run again.
 6. Hand it to a human for review: MP4, script, post caption, and the list of what was checked and what was not.
 

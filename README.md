@@ -49,6 +49,7 @@ Frames come straight from the example videos (see `docs/assets/gallery/`).
 pip install -r requirements.txt
 python3 -m playwright install chromium   # or pass --chrome /path/to/chrome; ffmpeg must be on PATH
 python3 make.py examples/voxcraft --theme lime
+# the mascot is off by default; add --mascot to show it
 # out/voxcraft/voxcraft.mp4 + script.txt
 ```
 
